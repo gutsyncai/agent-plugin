@@ -1,0 +1,26 @@
+{
+  "name": "gutsync",
+  "displayName": "GutSync",
+  "version": "1.0.0",
+  "description": "Log meals, symptoms, bowel movements, medication or supplement doses, sleep, mood and exercise to your GutSync diary from your AI assistant, record life contexts such as travel, a diet or an illness, read the patterns GutSync finds in them, and follow your cases day by day. Bundles the GutSync connector with skills for logging, adding foods and substances to the catalog, reviewing insights, and coaching your cases. Requires a GutSync account with an active plan.",
+  "author": {
+    "name": "GutSync",
+    "url": "https://gutsync.com"
+  },
+  "homepage": "https://gutsync.com",
+  "repository": "https://github.com/gutsyncai/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "gutsync",
+    "gut health",
+    "food diary",
+    "symptom tracker",
+    "bowel diary",
+    "mcp"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/gutsyncai/agent-plugin#readme",
+  "supportUrl": "https://gutsync.com/contact",
+  "privacyPolicyUrl": "https://gutsync.com/privacy",
+  "termsOfServiceUrl": "https://gutsync.com/terms"
+}

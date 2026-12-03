@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gutsync": {
+      "type": "http",
+      "url": "https://gutsync.com/mcp"
+    }
+  }
+}

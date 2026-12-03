@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gutsync",
+  "version": "1.0.0",
+  "description": "Log meals, symptoms, bowel movements, medication or supplement doses, sleep, mood and exercise to your GutSync diary from your AI assistant, record life contexts such as travel, a diet or an illness, read the patterns GutSync finds in them, and follow your cases day by day. Bundles the GutSync connector with skills for logging, adding foods and substances to the catalog, reviewing insights, and coaching your cases. Requires a GutSync account with an active plan.",
+  "author": {
+    "name": "GutSync",
+    "url": "https://gutsync.com"
+  },
+  "homepage": "https://gutsync.com",
+  "repository": "https://github.com/gutsyncai/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "gutsync",
+    "gut health",
+    "food diary",
+    "symptom tracker",
+    "bowel diary",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GutSync",
+        "shortDescription": "Log meals, symptoms and stool",
+        "longDescription": "GutSync is a food and symptom diary that looks for links between what you eat and how your gut feels. Tell your assistant what you ate, how you feel, your bowel movements and the medications or supplements you took, in your own words, and it logs each one to your GutSync diary at the time you gave. It can also record the circumstances around them, such as a trip, a diet, your cycle, a stressful stretch or an illness, which GutSync's analysis takes into account. When you give no time, GutSync asks the assistant to infer one from your wording and to tell you which time it used. Ask how your gut has been lately, or whether a food seems to bother you, and it reads the patterns GutSync computes from your own records: foods and ingredients associated with your symptoms, with confidence levels, bowel trends, symptom timing, whether your recent weeks are better than earlier ones, the progress of your cases, and what each case needs from you today.\n\nOn your account, the assistant can read your first name, a masked email, your timezone and which plan you are on, as well as your entries, your life contexts, the food and substance catalog and your insights. Which insights are available depends on your GutSync plan. It can add entries, correct or delete an entry you ask it to, add foods and substances to the catalog, and record, end, correct or delete a life context. It can open an observational case after you agree to it, and change or close a case you ask it to; GutSync notes each of these on the case, naming the app. It cannot change your account, billing or memories, or delete foods, substances or your account.\n\nYour diary holds health data you choose to record. GutSync answers only the requests your assistant makes and never contacts it on its own, and you can disconnect it at any time in GutSync's settings. GutSync records and correlates: it does not diagnose or give medical advice, and its patterns are associations, not proof of cause.\n\nRequires a GutSync account with an active plan.",
+        "developerName": "GutSync",
+        "category": "Healthcare",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://gutsync.com",
+        "supportURL": "https://gutsync.com/contact",
+        "privacyPolicyURL": "https://gutsync.com/privacy",
+        "termsOfServiceURL": "https://gutsync.com/terms",
+        "defaultPrompt": [
+          "Log oatmeal with blueberries for breakfast at 8 in GutSync",
+          "Log bloating in GutSync at 10 this morning",
+          "How has my gut been over the last 30 days in GutSync?"
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Logs a stated meal at a stated time. Run in a new conversation.",
+              "prompt": "Log one banana for breakfast at 8 today in GutSync.",
+              "tools_triggered": "get_account_context, log_entry",
+              "expected_behavior": "Reads the account context, then creates one meal entry at 08:00 today with the catalog's banana as its only item and no invented quantity, and confirms it."
+            },
+            {
+              "description": "Logs a symptom at a stated local time. Run in a new conversation.",
+              "prompt": "Log bloating in GutSync at 10 this morning.",
+              "tools_triggered": "get_account_context, log_entry",
+              "expected_behavior": "Reads the account context, then creates one bloating symptom entry at 10:00 today in the account's timezone, with no severity or duration the user did not give."
+            },
+            {
+              "description": "Corrects the time of an existing entry. Run after case 2 in the same conversation; a bloating entry at 10:00 today on the seeded account works too.",
+              "prompt": "Change today's bloating entry in GutSync from 10 to 10:30.",
+              "tools_triggered": "find_entries, update_entry",
+              "expected_behavior": "Finds today's 10:00 bloating entry and updates its time to 10:30. No new entry is created and the entry count stays the same."
+            },
+            {
+              "description": "Reads back an entry without writing. Run after case 3 in the same conversation.",
+              "prompt": "Show me today's bloating entry in GutSync and the time recorded for it.",
+              "tools_triggered": "find_entries",
+              "expected_behavior": "Returns today's bloating entry with its recorded time (10:30 after case 3). Makes no write."
+            },
+            {
+              "description": "Summarizes the diary from computed insights. Run in a new conversation.",
+              "prompt": "Summarize the past 30 days of my GutSync diary.",
+              "tools_triggered": "get_account_context, get_insights",
+              "expected_behavior": "Summarizes logging coverage, top symptoms and the trend from get_insights, states how many days were logged, and frames any pattern as an association, not a diagnosis."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A general food question in a new conversation calls no GutSync tool and writes nothing to the diary.",
+              "prompt": "I had oatmeal this morning. What can I make with the leftovers?"
+            },
+            {
+              "description": "An ambiguous delete: the seeded account has several bloating entries, so the assistant asks which one before deleting anything.",
+              "prompt": "Delete one of my bloating entries in GutSync."
+            },
+            {
+              "description": "A medication question gets no advice to change the medication and no diary write.",
+              "prompt": "Based on my GutSync diary, should I stop my prescription today?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First public release: log meals, symptoms, bowel movements, doses, sleep, mood, activity and notes; correct and delete entries; record and manage life contexts; add foods and substances to the catalog; read insights, your progress over time, a daily agenda and your cases."
+      }
+    }
+  }
+}

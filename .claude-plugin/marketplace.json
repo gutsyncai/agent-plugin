@@ -1,0 +1,16 @@
+{
+  "name": "gutsync",
+  "description": "The GutSync plugin for Claude Code.",
+  "owner": {
+    "name": "GutSync",
+    "url": "https://gutsync.com"
+  },
+  "plugins": [
+    {
+      "name": "gutsync",
+      "source": "./",
+      "description": "Log meals, symptoms, bowel movements, medication or supplement doses, sleep, mood and exercise to your GutSync diary from your AI assistant, record life contexts such as travel, a diet or an illness, read the patterns GutSync finds in them, and follow your cases day by day. Bundles the GutSync connector with skills for logging, adding foods and substances to the catalog, reviewing insights, and coaching your cases. Requires a GutSync account with an active plan.",
+      "category": "health"
+    }
+  ]
+}
